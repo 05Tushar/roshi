@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/coach_chat/presentation/screens/ai_coach_chat_screen.dart';
 import '../../features/history/presentation/screens/history_screen.dart';
+import '../../features/history/presentation/screens/exercise_history_screen.dart';
+import '../../features/history/presentation/screens/workout_session_detail_screen.dart';
 import '../../features/home/presentation/screens/today_home_screen.dart';
 import '../../features/integrations/presentation/screens/integrations_screen.dart';
 import '../../features/onboarding/presentation/screens/onboarding_screen.dart';
@@ -48,6 +50,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.historyPath,
         builder: (context, state) => const HistoryScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.workoutSessionDetailPathTemplate,
+        builder: (context, state) {
+          final sessionId = state.pathParameters['sessionId'] ?? '';
+          return WorkoutSessionDetailScreen(sessionId: sessionId);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.exerciseHistoryPathTemplate,
+        builder: (context, state) {
+          final exerciseId = state.pathParameters['exerciseId'] ?? '';
+          return ExerciseHistoryScreen(exerciseId: exerciseId);
+        },
       ),
       GoRoute(
         path: AppRoutes.progressPath,

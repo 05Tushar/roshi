@@ -13,4 +13,14 @@ class AppRoutes {
   static const String settingsPath = '/settings';
   static const String profilePath = '/profile';
   static const String aiKeySettingsPath = '/ai-key-settings';
+  static const String workoutSessionDetailPathTemplate =
+      '/history/session/:sessionId';
+  static const String exerciseHistoryPathTemplate =
+      '/history/exercise/:exerciseId';
+
+  static String workoutSessionDetailPath(String sessionId) =>
+      '/history/session/$sessionId';
+
+  static String exerciseHistoryPath(String exerciseId) =>
+      '/history/exercise/$exerciseId';
 }
