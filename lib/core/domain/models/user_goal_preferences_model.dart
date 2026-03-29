@@ -9,6 +9,7 @@ class UserGoalPreferencesModel {
     required this.createdAt,
     required this.updatedAt,
     this.preferredSplit,
+    this.aiSetupPrompt,
     this.notes,
   });
 
@@ -18,6 +19,7 @@ class UserGoalPreferencesModel {
   final int targetWorkoutsPerWeek;
   final int preferredSessionMinutes;
   final String? preferredSplit;
+  final String? aiSetupPrompt;
   final List<String> equipmentAccess;
   final String? notes;
   final DateTime createdAt;
@@ -30,6 +32,7 @@ class UserGoalPreferencesModel {
     int? targetWorkoutsPerWeek,
     int? preferredSessionMinutes,
     String? preferredSplit,
+    String? aiSetupPrompt,
     List<String>? equipmentAccess,
     String? notes,
     DateTime? createdAt,
@@ -44,6 +47,7 @@ class UserGoalPreferencesModel {
       preferredSessionMinutes:
           preferredSessionMinutes ?? this.preferredSessionMinutes,
       preferredSplit: preferredSplit ?? this.preferredSplit,
+      aiSetupPrompt: aiSetupPrompt ?? this.aiSetupPrompt,
       equipmentAccess: equipmentAccess ?? this.equipmentAccess,
       notes: notes ?? this.notes,
       createdAt: createdAt ?? this.createdAt,
@@ -59,6 +63,7 @@ class UserGoalPreferencesModel {
       'targetWorkoutsPerWeek': targetWorkoutsPerWeek,
       'preferredSessionMinutes': preferredSessionMinutes,
       'preferredSplit': preferredSplit,
+      'aiSetupPrompt': aiSetupPrompt,
       'equipmentAccess': equipmentAccess,
       'notes': notes,
       'createdAt': createdAt.toIso8601String(),
@@ -74,6 +79,7 @@ class UserGoalPreferencesModel {
       targetWorkoutsPerWeek: json['targetWorkoutsPerWeek'] as int,
       preferredSessionMinutes: json['preferredSessionMinutes'] as int,
       preferredSplit: json['preferredSplit'] as String?,
+      aiSetupPrompt: json['aiSetupPrompt'] as String?,
       equipmentAccess: (json['equipmentAccess'] as List<dynamic>)
           .map((item) => item as String)
           .toList(growable: false),

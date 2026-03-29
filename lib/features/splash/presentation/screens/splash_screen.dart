@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/config/app_constants.dart';
 import '../../../../core/config/app_routes.dart';
-import '../../../settings/presentation/providers/app_settings_provider.dart';
+import '../../../../core/data/providers/repository_providers.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
@@ -18,12 +18,17 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   void initState() {
     super.initState();
 
-    Future<void>.delayed(const Duration(milliseconds: 1200), () {
+    Future<void>.delayed(const Duration(milliseconds: 1200), () async {
       if (!mounted) return;
 
-      final onboardingDone = ref.read(appSettingsProvider).onboardingCompleted;
+      final userProfileRepository = ref.read(userProfileRepositoryProvider);
+      final profile = await userProfileRepository.getUserProfile(
+        AppConstants.primaryUserId,
+      );
+      if (!mounted) return;
+
       final nextPath =
-          onboardingDone ? AppRoutes.homePath : AppRoutes.onboardingPath;
+          profile == null ? AppRoutes.onboardingPath : AppRoutes.homePath;
       context.go(nextPath);
     });
   }

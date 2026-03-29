@@ -64,6 +64,7 @@ class UserProfileRepositoryImpl implements UserProfileRepository {
       targetWorkoutsPerWeek: row.targetWorkoutsPerWeek,
       preferredSessionMinutes: row.preferredSessionMinutes,
       preferredSplit: row.preferredSplit,
+      aiSetupPrompt: row.aiSetupPrompt,
       equipmentAccess: decodeStringList(row.equipmentAccessJson),
       notes: row.notes,
       createdAt: fromEpochMs(row.createdAt),
@@ -81,6 +82,7 @@ class UserProfileRepositoryImpl implements UserProfileRepository {
             targetWorkoutsPerWeek: Value(preferences.targetWorkoutsPerWeek),
             preferredSessionMinutes: Value(preferences.preferredSessionMinutes),
             preferredSplit: Value(preferences.preferredSplit),
+            aiSetupPrompt: Value(preferences.aiSetupPrompt),
             equipmentAccessJson: Value(
               encodeStringList(preferences.equipmentAccess),
             ),

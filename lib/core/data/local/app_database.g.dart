@@ -537,6 +537,12 @@ class $UserGoalPreferencesTable extends UserGoalPreferences
   late final GeneratedColumn<String> preferredSplit = GeneratedColumn<String>(
       'preferred_split', aliasedName, true,
       type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _aiSetupPromptMeta =
+      const VerificationMeta('aiSetupPrompt');
+  @override
+  late final GeneratedColumn<String> aiSetupPrompt = GeneratedColumn<String>(
+      'ai_setup_prompt', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
   static const VerificationMeta _equipmentAccessJsonMeta =
       const VerificationMeta('equipmentAccessJson');
   @override
@@ -568,6 +574,7 @@ class $UserGoalPreferencesTable extends UserGoalPreferences
         targetWorkoutsPerWeek,
         preferredSessionMinutes,
         preferredSplit,
+        aiSetupPrompt,
         equipmentAccessJson,
         notes,
         createdAt,
@@ -627,6 +634,12 @@ class $UserGoalPreferencesTable extends UserGoalPreferences
           preferredSplit.isAcceptableOrUnknown(
               data['preferred_split']!, _preferredSplitMeta));
     }
+    if (data.containsKey('ai_setup_prompt')) {
+      context.handle(
+          _aiSetupPromptMeta,
+          aiSetupPrompt.isAcceptableOrUnknown(
+              data['ai_setup_prompt']!, _aiSetupPromptMeta));
+    }
     if (data.containsKey('equipment_access_json')) {
       context.handle(
           _equipmentAccessJsonMeta,
@@ -673,6 +686,8 @@ class $UserGoalPreferencesTable extends UserGoalPreferences
           data['${effectivePrefix}preferred_session_minutes'])!,
       preferredSplit: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}preferred_split']),
+      aiSetupPrompt: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}ai_setup_prompt']),
       equipmentAccessJson: attachedDatabase.typeMapping.read(
           DriftSqlType.string,
           data['${effectivePrefix}equipment_access_json'])!,
@@ -699,6 +714,7 @@ class UserGoalPreference extends DataClass
   final int targetWorkoutsPerWeek;
   final int preferredSessionMinutes;
   final String? preferredSplit;
+  final String? aiSetupPrompt;
   final String equipmentAccessJson;
   final String? notes;
   final int createdAt;
@@ -710,6 +726,7 @@ class UserGoalPreference extends DataClass
       required this.targetWorkoutsPerWeek,
       required this.preferredSessionMinutes,
       this.preferredSplit,
+      this.aiSetupPrompt,
       required this.equipmentAccessJson,
       this.notes,
       required this.createdAt,
@@ -724,6 +741,9 @@ class UserGoalPreference extends DataClass
     map['preferred_session_minutes'] = Variable<int>(preferredSessionMinutes);
     if (!nullToAbsent || preferredSplit != null) {
       map['preferred_split'] = Variable<String>(preferredSplit);
+    }
+    if (!nullToAbsent || aiSetupPrompt != null) {
+      map['ai_setup_prompt'] = Variable<String>(aiSetupPrompt);
     }
     map['equipment_access_json'] = Variable<String>(equipmentAccessJson);
     if (!nullToAbsent || notes != null) {
@@ -744,6 +764,9 @@ class UserGoalPreference extends DataClass
       preferredSplit: preferredSplit == null && nullToAbsent
           ? const Value.absent()
           : Value(preferredSplit),
+      aiSetupPrompt: aiSetupPrompt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(aiSetupPrompt),
       equipmentAccessJson: Value(equipmentAccessJson),
       notes:
           notes == null && nullToAbsent ? const Value.absent() : Value(notes),
@@ -764,6 +787,7 @@ class UserGoalPreference extends DataClass
       preferredSessionMinutes:
           serializer.fromJson<int>(json['preferredSessionMinutes']),
       preferredSplit: serializer.fromJson<String?>(json['preferredSplit']),
+      aiSetupPrompt: serializer.fromJson<String?>(json['aiSetupPrompt']),
       equipmentAccessJson:
           serializer.fromJson<String>(json['equipmentAccessJson']),
       notes: serializer.fromJson<String?>(json['notes']),
@@ -782,6 +806,7 @@ class UserGoalPreference extends DataClass
       'preferredSessionMinutes':
           serializer.toJson<int>(preferredSessionMinutes),
       'preferredSplit': serializer.toJson<String?>(preferredSplit),
+      'aiSetupPrompt': serializer.toJson<String?>(aiSetupPrompt),
       'equipmentAccessJson': serializer.toJson<String>(equipmentAccessJson),
       'notes': serializer.toJson<String?>(notes),
       'createdAt': serializer.toJson<int>(createdAt),
@@ -796,6 +821,7 @@ class UserGoalPreference extends DataClass
           int? targetWorkoutsPerWeek,
           int? preferredSessionMinutes,
           Value<String?> preferredSplit = const Value.absent(),
+          Value<String?> aiSetupPrompt = const Value.absent(),
           String? equipmentAccessJson,
           Value<String?> notes = const Value.absent(),
           int? createdAt,
@@ -810,6 +836,8 @@ class UserGoalPreference extends DataClass
             preferredSessionMinutes ?? this.preferredSessionMinutes,
         preferredSplit:
             preferredSplit.present ? preferredSplit.value : this.preferredSplit,
+        aiSetupPrompt:
+            aiSetupPrompt.present ? aiSetupPrompt.value : this.aiSetupPrompt,
         equipmentAccessJson: equipmentAccessJson ?? this.equipmentAccessJson,
         notes: notes.present ? notes.value : this.notes,
         createdAt: createdAt ?? this.createdAt,
@@ -832,6 +860,9 @@ class UserGoalPreference extends DataClass
       preferredSplit: data.preferredSplit.present
           ? data.preferredSplit.value
           : this.preferredSplit,
+      aiSetupPrompt: data.aiSetupPrompt.present
+          ? data.aiSetupPrompt.value
+          : this.aiSetupPrompt,
       equipmentAccessJson: data.equipmentAccessJson.present
           ? data.equipmentAccessJson.value
           : this.equipmentAccessJson,
@@ -850,6 +881,7 @@ class UserGoalPreference extends DataClass
           ..write('targetWorkoutsPerWeek: $targetWorkoutsPerWeek, ')
           ..write('preferredSessionMinutes: $preferredSessionMinutes, ')
           ..write('preferredSplit: $preferredSplit, ')
+          ..write('aiSetupPrompt: $aiSetupPrompt, ')
           ..write('equipmentAccessJson: $equipmentAccessJson, ')
           ..write('notes: $notes, ')
           ..write('createdAt: $createdAt, ')
@@ -866,6 +898,7 @@ class UserGoalPreference extends DataClass
       targetWorkoutsPerWeek,
       preferredSessionMinutes,
       preferredSplit,
+      aiSetupPrompt,
       equipmentAccessJson,
       notes,
       createdAt,
@@ -880,6 +913,7 @@ class UserGoalPreference extends DataClass
           other.targetWorkoutsPerWeek == this.targetWorkoutsPerWeek &&
           other.preferredSessionMinutes == this.preferredSessionMinutes &&
           other.preferredSplit == this.preferredSplit &&
+          other.aiSetupPrompt == this.aiSetupPrompt &&
           other.equipmentAccessJson == this.equipmentAccessJson &&
           other.notes == this.notes &&
           other.createdAt == this.createdAt &&
@@ -893,6 +927,7 @@ class UserGoalPreferencesCompanion extends UpdateCompanion<UserGoalPreference> {
   final Value<int> targetWorkoutsPerWeek;
   final Value<int> preferredSessionMinutes;
   final Value<String?> preferredSplit;
+  final Value<String?> aiSetupPrompt;
   final Value<String> equipmentAccessJson;
   final Value<String?> notes;
   final Value<int> createdAt;
@@ -905,6 +940,7 @@ class UserGoalPreferencesCompanion extends UpdateCompanion<UserGoalPreference> {
     this.targetWorkoutsPerWeek = const Value.absent(),
     this.preferredSessionMinutes = const Value.absent(),
     this.preferredSplit = const Value.absent(),
+    this.aiSetupPrompt = const Value.absent(),
     this.equipmentAccessJson = const Value.absent(),
     this.notes = const Value.absent(),
     this.createdAt = const Value.absent(),
@@ -918,6 +954,7 @@ class UserGoalPreferencesCompanion extends UpdateCompanion<UserGoalPreference> {
     required int targetWorkoutsPerWeek,
     required int preferredSessionMinutes,
     this.preferredSplit = const Value.absent(),
+    this.aiSetupPrompt = const Value.absent(),
     required String equipmentAccessJson,
     this.notes = const Value.absent(),
     required int createdAt,
@@ -938,6 +975,7 @@ class UserGoalPreferencesCompanion extends UpdateCompanion<UserGoalPreference> {
     Expression<int>? targetWorkoutsPerWeek,
     Expression<int>? preferredSessionMinutes,
     Expression<String>? preferredSplit,
+    Expression<String>? aiSetupPrompt,
     Expression<String>? equipmentAccessJson,
     Expression<String>? notes,
     Expression<int>? createdAt,
@@ -953,6 +991,7 @@ class UserGoalPreferencesCompanion extends UpdateCompanion<UserGoalPreference> {
       if (preferredSessionMinutes != null)
         'preferred_session_minutes': preferredSessionMinutes,
       if (preferredSplit != null) 'preferred_split': preferredSplit,
+      if (aiSetupPrompt != null) 'ai_setup_prompt': aiSetupPrompt,
       if (equipmentAccessJson != null)
         'equipment_access_json': equipmentAccessJson,
       if (notes != null) 'notes': notes,
@@ -969,6 +1008,7 @@ class UserGoalPreferencesCompanion extends UpdateCompanion<UserGoalPreference> {
       Value<int>? targetWorkoutsPerWeek,
       Value<int>? preferredSessionMinutes,
       Value<String?>? preferredSplit,
+      Value<String?>? aiSetupPrompt,
       Value<String>? equipmentAccessJson,
       Value<String?>? notes,
       Value<int>? createdAt,
@@ -983,6 +1023,7 @@ class UserGoalPreferencesCompanion extends UpdateCompanion<UserGoalPreference> {
       preferredSessionMinutes:
           preferredSessionMinutes ?? this.preferredSessionMinutes,
       preferredSplit: preferredSplit ?? this.preferredSplit,
+      aiSetupPrompt: aiSetupPrompt ?? this.aiSetupPrompt,
       equipmentAccessJson: equipmentAccessJson ?? this.equipmentAccessJson,
       notes: notes ?? this.notes,
       createdAt: createdAt ?? this.createdAt,
@@ -1014,6 +1055,9 @@ class UserGoalPreferencesCompanion extends UpdateCompanion<UserGoalPreference> {
     if (preferredSplit.present) {
       map['preferred_split'] = Variable<String>(preferredSplit.value);
     }
+    if (aiSetupPrompt.present) {
+      map['ai_setup_prompt'] = Variable<String>(aiSetupPrompt.value);
+    }
     if (equipmentAccessJson.present) {
       map['equipment_access_json'] =
           Variable<String>(equipmentAccessJson.value);
@@ -1042,6 +1086,7 @@ class UserGoalPreferencesCompanion extends UpdateCompanion<UserGoalPreference> {
           ..write('targetWorkoutsPerWeek: $targetWorkoutsPerWeek, ')
           ..write('preferredSessionMinutes: $preferredSessionMinutes, ')
           ..write('preferredSplit: $preferredSplit, ')
+          ..write('aiSetupPrompt: $aiSetupPrompt, ')
           ..write('equipmentAccessJson: $equipmentAccessJson, ')
           ..write('notes: $notes, ')
           ..write('createdAt: $createdAt, ')
@@ -7254,6 +7299,7 @@ typedef $$UserGoalPreferencesTableCreateCompanionBuilder
   required int targetWorkoutsPerWeek,
   required int preferredSessionMinutes,
   Value<String?> preferredSplit,
+  Value<String?> aiSetupPrompt,
   required String equipmentAccessJson,
   Value<String?> notes,
   required int createdAt,
@@ -7268,6 +7314,7 @@ typedef $$UserGoalPreferencesTableUpdateCompanionBuilder
   Value<int> targetWorkoutsPerWeek,
   Value<int> preferredSessionMinutes,
   Value<String?> preferredSplit,
+  Value<String?> aiSetupPrompt,
   Value<String> equipmentAccessJson,
   Value<String?> notes,
   Value<int> createdAt,
@@ -7322,6 +7369,9 @@ class $$UserGoalPreferencesTableFilterComposer
   ColumnFilters<String> get preferredSplit => $composableBuilder(
       column: $table.preferredSplit,
       builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get aiSetupPrompt => $composableBuilder(
+      column: $table.aiSetupPrompt, builder: (column) => ColumnFilters(column));
 
   ColumnFilters<String> get equipmentAccessJson => $composableBuilder(
       column: $table.equipmentAccessJson,
@@ -7384,6 +7434,10 @@ class $$UserGoalPreferencesTableOrderingComposer
       column: $table.preferredSplit,
       builder: (column) => ColumnOrderings(column));
 
+  ColumnOrderings<String> get aiSetupPrompt => $composableBuilder(
+      column: $table.aiSetupPrompt,
+      builder: (column) => ColumnOrderings(column));
+
   ColumnOrderings<String> get equipmentAccessJson => $composableBuilder(
       column: $table.equipmentAccessJson,
       builder: (column) => ColumnOrderings(column));
@@ -7441,6 +7495,9 @@ class $$UserGoalPreferencesTableAnnotationComposer
 
   GeneratedColumn<String> get preferredSplit => $composableBuilder(
       column: $table.preferredSplit, builder: (column) => column);
+
+  GeneratedColumn<String> get aiSetupPrompt => $composableBuilder(
+      column: $table.aiSetupPrompt, builder: (column) => column);
 
   GeneratedColumn<String> get equipmentAccessJson => $composableBuilder(
       column: $table.equipmentAccessJson, builder: (column) => column);
@@ -7507,6 +7564,7 @@ class $$UserGoalPreferencesTableTableManager extends RootTableManager<
             Value<int> targetWorkoutsPerWeek = const Value.absent(),
             Value<int> preferredSessionMinutes = const Value.absent(),
             Value<String?> preferredSplit = const Value.absent(),
+            Value<String?> aiSetupPrompt = const Value.absent(),
             Value<String> equipmentAccessJson = const Value.absent(),
             Value<String?> notes = const Value.absent(),
             Value<int> createdAt = const Value.absent(),
@@ -7520,6 +7578,7 @@ class $$UserGoalPreferencesTableTableManager extends RootTableManager<
             targetWorkoutsPerWeek: targetWorkoutsPerWeek,
             preferredSessionMinutes: preferredSessionMinutes,
             preferredSplit: preferredSplit,
+            aiSetupPrompt: aiSetupPrompt,
             equipmentAccessJson: equipmentAccessJson,
             notes: notes,
             createdAt: createdAt,
@@ -7533,6 +7592,7 @@ class $$UserGoalPreferencesTableTableManager extends RootTableManager<
             required int targetWorkoutsPerWeek,
             required int preferredSessionMinutes,
             Value<String?> preferredSplit = const Value.absent(),
+            Value<String?> aiSetupPrompt = const Value.absent(),
             required String equipmentAccessJson,
             Value<String?> notes = const Value.absent(),
             required int createdAt,
@@ -7546,6 +7606,7 @@ class $$UserGoalPreferencesTableTableManager extends RootTableManager<
             targetWorkoutsPerWeek: targetWorkoutsPerWeek,
             preferredSessionMinutes: preferredSessionMinutes,
             preferredSplit: preferredSplit,
+            aiSetupPrompt: aiSetupPrompt,
             equipmentAccessJson: equipmentAccessJson,
             notes: notes,
             createdAt: createdAt,

@@ -69,6 +69,11 @@ class RoshiNavigationDrawer extends StatelessWidget {
           icon: Icons.settings,
           onTap: () => context.go(AppRoutes.settingsPath),
         ),
+        _DrawerDestination(
+          label: 'Profile',
+          icon: Icons.person_outline,
+          onTap: () => context.go(AppRoutes.profilePath),
+        ),
       ],
     );
   }

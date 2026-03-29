@@ -11,4 +11,5 @@ class AppRoutes {
   static const String progressPath = '/progress';
   static const String integrationsPath = '/integrations';
   static const String settingsPath = '/settings';
+  static const String profilePath = '/profile';
 }

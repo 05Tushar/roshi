@@ -3,6 +3,7 @@ class AppConstants {
 
   static const String appName = 'Roshi';
   static const String appTagline = 'Train with data. Improve with AI.';
+  static const String primaryUserId = 'primary-user';
 
   // Local-first MVP guardrails.
   static const bool enableBackend = false;

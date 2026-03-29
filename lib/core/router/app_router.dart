@@ -8,6 +8,7 @@ import '../../features/integrations/presentation/screens/integrations_screen.dar
 import '../../features/onboarding/presentation/screens/onboarding_screen.dart';
 import '../../features/progress/presentation/screens/progress_screen.dart';
 import '../../features/recommendations/presentation/screens/recommendation_details_screen.dart';
+import '../../features/settings/presentation/screens/profile_screen.dart';
 import '../../features/settings/presentation/screens/settings_screen.dart';
 import '../../features/splash/presentation/screens/splash_screen.dart';
 import '../../features/workout_logger/presentation/screens/workout_logger_screen.dart';
@@ -23,7 +24,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.onboardingPath,
-        builder: (context, state) => const OnboardingScreen(),
+        builder: (context, state) => OnboardingScreen(
+          isEditMode: state.uri.queryParameters['mode'] == 'edit',
+        ),
       ),
       GoRoute(
         path: AppRoutes.homePath,
@@ -56,6 +59,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.settingsPath,
         builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.profilePath,
+        builder: (context, state) => const ProfileScreen(),
       ),
     ],
   );

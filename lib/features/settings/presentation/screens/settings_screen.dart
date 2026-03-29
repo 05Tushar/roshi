@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../../core/config/app_routes.dart';
 import '../../../../core/ui/widgets/roshi_scaffold.dart';
 import '../providers/app_settings_provider.dart';
 
@@ -17,6 +19,17 @@ class SettingsScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          Card(
+            child: ListTile(
+              title: const Text('Profile'),
+              subtitle: const Text(
+                'View and edit onboarding details, goals, and restrictions.',
+              ),
+              trailing: const Icon(Icons.person_outline),
+              onTap: () => context.go(AppRoutes.profilePath),
+            ),
+          ),
+          const SizedBox(height: 12),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -43,16 +56,6 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ],
               ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          Card(
-            child: ListTile(
-              title: const Text('Reset onboarding'),
-              subtitle: const Text('For testing the onboarding flow quickly.'),
-              trailing: const Icon(Icons.restart_alt),
-              onTap: () =>
-                  ref.read(appSettingsProvider.notifier).resetOnboarding(),
             ),
           ),
           const SizedBox(height: 12),

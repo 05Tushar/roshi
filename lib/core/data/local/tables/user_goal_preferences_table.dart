@@ -13,6 +13,7 @@ class UserGoalPreferences extends Table {
   IntColumn get targetWorkoutsPerWeek => integer()();
   IntColumn get preferredSessionMinutes => integer()();
   TextColumn get preferredSplit => text().nullable()();
+  TextColumn get aiSetupPrompt => text().nullable()();
   TextColumn get equipmentAccessJson => text()();
   TextColumn get notes => text().nullable()();
   IntColumn get createdAt => integer()();
