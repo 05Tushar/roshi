@@ -31,6 +31,17 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 12),
           Card(
+            child: ListTile(
+              title: const Text('AI API Key'),
+              subtitle: const Text(
+                'Save, replace, test, or delete your Gemini key securely.',
+              ),
+              trailing: const Icon(Icons.key_outlined),
+              onTap: () => context.go(AppRoutes.aiKeySettingsPath),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(

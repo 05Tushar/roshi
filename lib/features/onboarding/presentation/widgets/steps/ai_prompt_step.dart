@@ -8,10 +8,12 @@ class AiPromptStep extends StatelessWidget {
     required this.draft,
     required this.onPromptChanged,
     super.key,
+    this.keyManagementSection,
   });
 
   final OnboardingDraft draft;
   final ValueChanged<String> onPromptChanged;
+  final Widget? keyManagementSection;
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +42,10 @@ class AiPromptStep extends StatelessWidget {
               hintText: 'Tell Roshi how you prefer coaching guidance...',
             ),
           ),
+          if (keyManagementSection != null) ...[
+            const SizedBox(height: 16),
+            keyManagementSection!,
+          ],
         ],
       ),
     );

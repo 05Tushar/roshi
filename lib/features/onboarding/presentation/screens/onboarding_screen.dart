@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/ai/presentation/widgets/ai_key_management_card.dart';
 import '../../../../core/config/app_routes.dart';
 import '../../../settings/presentation/providers/app_settings_provider.dart';
 import '../controllers/onboarding_controller.dart';
@@ -186,6 +187,12 @@ class _OnboardingContent extends StatelessWidget {
         return AiPromptStep(
           draft: state.draft,
           onPromptChanged: controller.updateAiSetupPrompt,
+          keyManagementSection: const AiKeyManagementCard(
+            compact: true,
+            title: 'AI API key setup',
+            subtitle:
+                'Optional but recommended. Add your Gemini key now or later in Settings.',
+          ),
         );
       case OnboardingStep.summary:
         return SummaryStep(draft: state.draft);

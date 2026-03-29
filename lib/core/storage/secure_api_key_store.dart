@@ -1,22 +1,5 @@
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-
-import '../config/app_constants.dart';
-
-class SecureApiKeyStore {
-  SecureApiKeyStore({FlutterSecureStorage? storage})
-      : _storage = storage ?? const FlutterSecureStorage();
-
-  final FlutterSecureStorage _storage;
-
-  Future<void> saveGeminiApiKey(String value) {
-    return _storage.write(key: AppConstants.keyGeminiApiKey, value: value);
-  }
-
-  Future<String?> readGeminiApiKey() {
-    return _storage.read(key: AppConstants.keyGeminiApiKey);
-  }
-
-  Future<void> clearGeminiApiKey() {
-    return _storage.delete(key: AppConstants.keyGeminiApiKey);
-  }
-}
+@Deprecated(
+  'Use SecureAiKeyStorageService from core/ai/data/secure_ai_key_storage_service.dart.',
+)
+export '../ai/data/secure_ai_key_storage_service.dart'
+    show AiKeyStorageService, SecureAiKeyStorageService;

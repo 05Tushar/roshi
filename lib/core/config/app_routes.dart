@@ -12,4 +12,5 @@ class AppRoutes {
   static const String integrationsPath = '/integrations';
   static const String settingsPath = '/settings';
   static const String profilePath = '/profile';
+  static const String aiKeySettingsPath = '/ai-key-settings';
 }

@@ -81,7 +81,7 @@ class ApiKeyStatusRepositoryImpl implements ApiKeyStatusRepository {
     return _upsertByProvider(
       provider,
       ApiKeyStatusMetadataCompanion(
-        isConfigured: const Value(false),
+        isConfigured: const Value(true),
         lastErrorAt: Value(toEpochMs(now)),
         lastErrorMessage: Value(message),
         updatedAt: Value(toEpochMs(now)),
