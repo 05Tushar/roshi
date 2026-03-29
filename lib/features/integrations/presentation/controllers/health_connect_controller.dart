@@ -1,14 +1,8 @@
-import 'dart:convert';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:uuid/uuid.dart';
 
 import '../../../../core/config/app_constants.dart';
-import '../../../../core/data/providers/repository_providers.dart';
-import '../../../../core/domain/models/health_summary_snapshot_model.dart';
-import '../../../../core/domain/repositories/health_summary_repository.dart';
-import '../../../../core/health/domain/models/health_snapshot.dart';
 import '../../../../core/health/domain/services/health_connect_service.dart';
+import '../../../../core/health/domain/services/health_snapshot_store.dart';
 import '../../../../core/health/providers/health_connect_providers.dart';
 import '../models/health_connect_state.dart';
 
@@ -16,8 +10,7 @@ final healthConnectControllerProvider =
     StateNotifierProvider<HealthConnectController, HealthConnectState>((ref) {
   final controller = HealthConnectController(
     service: ref.watch(healthConnectServiceProvider),
-    healthSummaryRepository: ref.watch(healthSummaryRepositoryProvider),
-    uuid: const Uuid(),
+    snapshotStore: ref.watch(healthSnapshotStoreProvider),
   );
   controller.initialize();
   return controller;
@@ -26,16 +19,13 @@ final healthConnectControllerProvider =
 class HealthConnectController extends StateNotifier<HealthConnectState> {
   HealthConnectController({
     required HealthConnectService service,
-    required HealthSummaryRepository healthSummaryRepository,
-    required Uuid uuid,
+    required HealthSnapshotStore snapshotStore,
   })  : _service = service,
-        _healthSummaryRepository = healthSummaryRepository,
-        _uuid = uuid,
+        _snapshotStore = snapshotStore,
         super(HealthConnectState.initial());
 
   final HealthConnectService _service;
-  final HealthSummaryRepository _healthSummaryRepository;
-  final Uuid _uuid;
+  final HealthSnapshotStore _snapshotStore;
 
   Future<void> initialize() async {
     state = state.copyWith(
@@ -49,8 +39,8 @@ class HealthConnectController extends StateNotifier<HealthConnectState> {
       final granted = availabilityStatus.isAvailable
           ? await _service.getGrantedPermissions()
           : const <HealthConnectPermission>{};
-      final latestSnapshot = await _healthSummaryRepository
-          .getLatestSnapshot(AppConstants.primaryUserId);
+      final latestSnapshot =
+          await _snapshotStore.getLatestSnapshot(AppConstants.primaryUserId);
 
       state = state.copyWith(
         isLoading: false,
@@ -87,6 +77,7 @@ class HealthConnectController extends StateNotifier<HealthConnectState> {
     );
 
     try {
+      final previous = state.grantedPermissions;
       final granted = await _service.requestPermissions();
       state = state.copyWith(
         isRequestingPermissions: false,
@@ -98,7 +89,9 @@ class HealthConnectController extends StateNotifier<HealthConnectState> {
         ),
         infoMessage: granted.containsAll(state.requiredPermissions.toSet())
             ? 'Health permissions granted.'
-            : 'Permissions updated. Some data may remain unavailable.',
+            : previous.length == granted.length
+                ? 'No permission changes detected. If prompt did not appear, use Manage access.'
+                : 'Permissions updated. Some data may remain unavailable.',
       );
     } catch (_) {
       state = state.copyWith(
@@ -131,9 +124,12 @@ class HealthConnectController extends StateNotifier<HealthConnectState> {
 
     try {
       final snapshot = await _service.syncRecentData();
-      await _saveSnapshot(snapshot);
-      final latestSnapshot = await _healthSummaryRepository
-          .getLatestSnapshot(AppConstants.primaryUserId);
+      await _snapshotStore.persistSnapshot(
+        userId: AppConstants.primaryUserId,
+        snapshot: snapshot,
+      );
+      final latestSnapshot =
+          await _snapshotStore.getLatestSnapshot(AppConstants.primaryUserId);
 
       state = state.copyWith(
         latestSnapshot: latestSnapshot,
@@ -158,27 +154,24 @@ class HealthConnectController extends StateNotifier<HealthConnectState> {
     }
   }
 
-  void clearMessages() {
-    state = state.copyWith(clearError: true, clearInfo: true);
+  Future<void> openManageAccess() async {
+    try {
+      final opened = await _service.openManageAccess();
+      if (!opened) {
+        state = state.copyWith(
+          errorMessage:
+              'Could not open Health Connect settings on this device.',
+        );
+      }
+    } catch (_) {
+      state = state.copyWith(
+        errorMessage: 'Failed to open Health Connect settings.',
+      );
+    }
   }
 
-  Future<void> _saveSnapshot(HealthSnapshot snapshot) async {
-    final now = DateTime.now();
-    final model = HealthSummarySnapshotModel(
-      id: _uuid.v4(),
-      userProfileId: AppConstants.primaryUserId,
-      source: snapshot.source,
-      capturedAt: snapshot.syncedAt,
-      restingHr: snapshot.activitySummary.averageHeartRateBpm,
-      hrvMs: null,
-      sleepMinutes: snapshot.sleepSummary.totalSleepMinutes,
-      steps: snapshot.activitySummary.steps,
-      activeEnergyKcal: snapshot.activitySummary.activeEnergyKcal,
-      readinessScore: null,
-      rawPayloadJson: jsonEncode(snapshot.toJson()),
-      createdAt: now,
-    );
-    await _healthSummaryRepository.saveSnapshot(model);
+  void clearMessages() {
+    state = state.copyWith(clearError: true, clearInfo: true);
   }
 
   HealthConnectionState _resolveConnectionState({

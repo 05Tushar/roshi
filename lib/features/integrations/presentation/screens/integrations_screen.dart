@@ -66,6 +66,11 @@ class IntegrationsScreen extends ConsumerWidget {
                         Text(
                           'Permissions: ${healthState.grantedPermissions.length}/${healthState.requiredPermissions.length}',
                         ),
+                        const SizedBox(height: 6),
+                        Text(
+                          'Note: Health Connect permissions are managed inside Health Connect, not Android app permissions.',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
                         if (healthState.lastSyncAt != null) ...[
                           const SizedBox(height: 6),
                           Text(
@@ -128,6 +133,11 @@ class IntegrationsScreen extends ConsumerWidget {
                                     )
                                   : const Icon(Icons.sync),
                               label: const Text('Sync now'),
+                            ),
+                            OutlinedButton.icon(
+                              onPressed: healthController.openManageAccess,
+                              icon: const Icon(Icons.open_in_new),
+                              label: const Text('Manage access'),
                             ),
                           ],
                         ),

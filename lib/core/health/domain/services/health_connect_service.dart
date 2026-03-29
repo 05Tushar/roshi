@@ -29,5 +29,6 @@ abstract class HealthConnectService {
   Future<HealthConnectAvailabilityStatus> checkAvailability();
   Future<Set<HealthConnectPermission>> getGrantedPermissions();
   Future<Set<HealthConnectPermission>> requestPermissions();
+  Future<bool> openManageAccess();
   Future<HealthSnapshot> syncRecentData();
 }

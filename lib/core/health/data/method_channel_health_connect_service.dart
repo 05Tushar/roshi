@@ -64,6 +64,17 @@ class MethodChannelHealthConnectService implements HealthConnectService {
   }
 
   @override
+  Future<bool> openManageAccess() async {
+    if (!Platform.isAndroid) {
+      return false;
+    }
+    final result = await _channel.invokeMethod<Map<Object?, Object?>>(
+      'openManageAccess',
+    );
+    return (result?['opened'] as bool?) ?? false;
+  }
+
+  @override
   Future<HealthSnapshot> syncRecentData() async {
     if (!Platform.isAndroid) {
       throw UnsupportedError('Health Connect is only available on Android.');
@@ -130,6 +141,11 @@ class UnsupportedHealthConnectService implements HealthConnectService {
   @override
   Future<Set<HealthConnectPermission>> requestPermissions() async {
     return const <HealthConnectPermission>{};
+  }
+
+  @override
+  Future<bool> openManageAccess() async {
+    return false;
   }
 
   @override

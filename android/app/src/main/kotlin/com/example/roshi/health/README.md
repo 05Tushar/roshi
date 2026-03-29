@@ -17,6 +17,7 @@ Methods exposed to Flutter:
 - `checkAvailability`
 - `getGrantedPermissions`
 - `requestPermissions`
+- `openManageAccess`
 - `syncRecentData`
 
 The bridge returns simple maps/lists so Dart can deserialize without Android
