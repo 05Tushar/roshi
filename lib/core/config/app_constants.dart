@@ -1,0 +1,15 @@
+class AppConstants {
+  const AppConstants._();
+
+  static const String appName = 'Roshi';
+  static const String appTagline = 'Train with data. Improve with AI.';
+
+  // Local-first MVP guardrails.
+  static const bool enableBackend = false;
+  static const bool requireApiKeyForCoreTracking = false;
+
+  // Storage keys.
+  static const String keyOnboardingDone = 'onboarding_done';
+  static const String keyThemeMode = 'theme_mode';
+  static const String keyGeminiApiKey = 'gemini_api_key';
+}
